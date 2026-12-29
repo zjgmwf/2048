@@ -1,46 +1,58 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <title>2048</title>
+  <title>2048 · 数字合并</title>
 
-  <link href="style/main.css" rel="stylesheet" type="text/css">
-  <link rel="shortcut icon" href="favicon.ico">
-  <link rel="apple-touch-icon" href="meta/apple-touch-icon.png">
-  <link rel="apple-touch-startup-image" href="meta/apple-touch-startup-image-640x1096.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)"> <!-- iPhone 5+ -->
-  <link rel="apple-touch-startup-image" href="meta/apple-touch-startup-image-640x920.png"  media="(device-width: 320px) and (device-height: 480px) and (-webkit-device-pixel-ratio: 2)"> <!-- iPhone, retina -->
+  <link rel="stylesheet" href="style/fonts/clear-sans.css">
+  <link rel="stylesheet" href="style/sky.css">
+  <link rel="icon" href="meta/sky-icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#c4e7ff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
 
-  <meta name="HandheldFriendly" content="True">
-  <meta name="MobileOptimized" content="320">
-  <meta name="viewport" content="width=device-width, target-densitydpi=160dpi, initial-scale=1.0, maximum-scale=1, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-  <div class="container">
-    <div class="heading">
-      <h1 class="title">2048</h1>
+  <main class="container">
+    <header class="heading">
+      <h1 class="title"><img src="meta/title.svg" alt="2048"></h1>
       <div class="scores-container">
-        <div class="score-container">0</div>
-        <div class="best-container">0</div>
+        <div class="score">
+          <span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 15 8.4 22 9.4 17 14.3 18.2 21.3 12 18 5.8 21.3 7 14.3 2 9.4 9 8.4Z"/></svg>
+            得分
+          </span>
+          <div class="score-container" aria-live="polite">0</div>
+        </div>
+        <div class="score">
+          <span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v4c0 5-2.8 8-6 8s-6-3-6-8zM6 5H2c0 4 1 7 6 7m10-7h4c0 4-1 7-6 7m-4 3v5m-4 1h8"/></svg>
+            最高分
+          </span>
+          <div class="best-container">0</div>
+        </div>
       </div>
-    </div>
+    </header>
 
     <div class="above-game">
-      <p class="game-intro">Join the numbers and get to the <strong>2048 tile!</strong></p>
-      <a class="restart-button">New Game</a>
+      <p class="game-intro">合并相同数字，拼出 <strong>2048</strong>！</p>
+      <button type="button" class="restart-button">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+        重新开始
+      </button>
     </div>
 
-    <div class="game-container">
-      <div class="game-message">
+    <section class="game-container" aria-label="2048 棋盘" aria-describedby="controls">
+      <div class="game-message" role="status">
         <p></p>
         <div class="lower">
-	        <a class="keep-playing-button">Keep going</a>
-          <a class="retry-button">Try again</a>
+          <button type="button" class="keep-playing-button">继续挑战</button>
+          <button type="button" class="retry-button">再来一局</button>
         </div>
       </div>
 
-      <div class="grid-container">
+      <div class="grid-container" aria-hidden="true">
         <div class="grid-row">
           <div class="grid-cell"></div>
           <div class="grid-cell"></div>
@@ -67,23 +79,21 @@
         </div>
       </div>
 
-      <div class="tile-container">
+      <div class="tile-container"></div>
+    </section>
 
-      </div>
-    </div>
-
-    <p class="game-explanation">
-      <strong class="important">How to play:</strong> Use your <strong>arrow keys</strong> to move the tiles. When two tiles with the same number touch, they <strong>merge into one!</strong>
+    <p class="game-explanation" id="controls">
+      <span class="keys" aria-hidden="true">
+        <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd>
+      </span>
+      按方向键或滑动屏幕移动方块
     </p>
-    <hr>
-    <p>
-    <strong class="important">Note:</strong> This site is the official version of 2048. You can play it on your phone via <a href="http://git.io/2048">http://git.io/2048.</a> All other apps or sites are derivatives or fakes, and should be used with caution.
-    </p>
-    <hr>
-    <p>
-    Created by <a href="http://gabrielecirulli.com" target="_blank">Gabriele Cirulli.</a> Based on <a href="https://itunes.apple.com/us/app/1024!/id823499224" target="_blank">1024 by Veewo Studio</a> and conceptually similar to <a href="http://asherv.com/threes/" target="_blank">Threes by Asher Vollmer.</a>
-    </p>
-  </div>
+    <details>
+      <summary>游戏说明</summary>
+      <p>每次移动，所有方块都会滑向同一方向。两个相同的数字相遇时会合并，相加后的数字就是这次合并的得分。拼出 2048 即可获胜，获胜后还能继续挑战。</p>
+      <p>本地中文版改编自<a href="https://github.com/zjgmwf/2048">开源项目</a>。原作者为<a href="https://gabrielecirulli.com/">加布里埃莱·奇鲁利</a>，创意源自<a href="https://itunes.apple.com/us/app/1024!/id823499224">《1024》</a>和<a href="https://asherv.com/threes/">《小三传奇》</a>。</p>
+    </details>
+  </main>
 
   <script src="js/bind_polyfill.js"></script>
   <script src="js/classlist_polyfill.js"></script>

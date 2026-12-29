@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240">
+  <defs>
+    <linearGradient id="wing" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#75bcff"/><stop offset="1" stop-color="#469afb"/>
+    </linearGradient>
+  </defs>
+  <path d="M-8 202C69 210 175 187 193 128C209 73 143 72 146 124C150 191 265 183 365 83" stroke="#72b8f3" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" fill="none"/>
+  <g stroke-linejoin="round" stroke-width="3">
+    <path d="M322 44 466 8 376 68Z" fill="#89c8ff" stroke="#89c8ff"/>
+    <path d="M376 68 466 8 388 103Z" fill="#4293e9" stroke="#4293e9"/>
+    <path d="M388 103 392 76 466 8Z" fill="#286dc6" stroke="#286dc6"/>
+    <path d="M392 76 466 8 437 114Z" fill="url(#wing)" stroke="#63b2fd"/>
+    <path d="M377 68 466 8 392 76 388 103Z" fill="#d5efff" stroke="#d5efff"/>
+  </g>
+</svg>
